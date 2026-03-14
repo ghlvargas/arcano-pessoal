@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Skranji:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  body {
+    @apply font-montserrat text-tarot-text antialiased bg-tarot-base;
+    /* Degradê linear para animar 400% */
+    background: linear-gradient(
+      -45deg,
+      #F7F5F0,
+      #F0EFE9,
+      #EBEAE4,
+      #F7F5F0
+    );
+    background-size: 400% 400%;
+    animation: bg-pan 20s ease infinite;
+    min-height: 100vh;
+  }
+
+}
+
+@layer utilities {
+  .tag-center {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .panel-border {
+    position: relative;
+    padding: 6px;
+    background: #FFFFFF;
+    border: 1px solid rgba(220, 167, 64, 0.40); /* gold-500 a 40% */
+  }
+  
+  .panel-border::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border: 1px solid rgba(220, 167, 64, 0.15); /* gold-500 a 15% */
+    pointer-events: none;
+  }
+
+  .panel-shadow {
+    box-shadow: 0 20px 50px rgba(28, 28, 30, 0.06);
+  }
+}
+
+@keyframes tooltip-swing {
+  0%, 100% { transform: translateX(-50%) translateY(0px); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
